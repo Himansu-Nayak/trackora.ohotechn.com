@@ -1,0 +1,324 @@
+/* ============================================
+   TRACKORA — MODULE 01
+   Employee Activity Management
+============================================ */
+
+.page {
+  min-height: 100vh;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.header {
+  min-height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.brand:focus-visible,
+.backLink:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.brandAccent {
+  color: var(--color-orange);
+}
+
+.moduleAccent {
+  color: var(--module-activity);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-on-dark-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #ffffff40;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  transition: background-color var(--motion-base), border-color var(--motion-base), color var(--motion-base);
+}
+
+.backLink:hover {
+  background: #ffffff10;
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.hero {
+  padding: 64px 8% 48px;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--module-activity);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.heroDivider {
+  color: var(--color-text-secondary);
+}
+
+.title {
+  margin: 16px 0 12px;
+  max-width: 850px;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  color: var(--color-navy);
+}
+
+.description {
+  max-width: 650px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 8% 75px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.sectionHeading p {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.featureCount {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.featureCard {
+  min-width: 0;
+  padding: 25px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--module-activity);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform var(--motion-base),
+    box-shadow var(--motion-base),
+    border-color var(--motion-base);
+}
+
+.featureCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--module-activity);
+  box-shadow: var(--shadow-hover);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.featureNumber {
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+
+.cardArrow {
+  color: var(--module-activity);
+}
+
+.featureIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: #fdecec;
+  color: var(--module-activity);
+  margin-bottom: 16px;
+}
+
+.featureCard h3 {
+  margin: 0 0 9px;
+  font-family: var(--font-heading);
+  color: var(--color-slate);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.featureCard p {
+  margin: 0 0 20px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--module-activity);
+}
+
+.previewLabel {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.privacyNote {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--module-activity);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.privacyNote svg {
+  color: var(--module-activity);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.privacyNote strong {
+  display: block;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.privacyNote p {
+  margin: 0;
+}
+
+.footer {
+  padding: 24px 8%;
+  background: var(--color-navy);
+  color: var(--color-text-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding: 14px 5%;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 45px 5%;
+  }
+
+  .content {
+    padding: 36px 5%;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer {
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featureCard,
+  .backLink {
+    transition: none;
+  }
+
+  .featureCard:hover {
+    transform: none;
+  }
+}

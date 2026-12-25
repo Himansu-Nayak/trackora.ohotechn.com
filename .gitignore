@@ -1,0 +1,38 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Next.js
+.next/
+**/.next/
+out/
+
+# Java Maven
+target/
+**/target/
+*.class
+*.jar
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Deployment
+.vercel/
+
+# Operating system
+.DS_Store
+Thumbs.db
