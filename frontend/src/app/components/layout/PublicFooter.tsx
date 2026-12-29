@@ -11,7 +11,7 @@ export function PublicFooter() {
             <TrackoraBrand showTagline={false} size={34} />
           </Link>
           <p className={styles.summary}>
-            Enterprise workforce activity, policy governance, RED ALERT security,
+            Enterprise workforce activity, policy governance, Trackora Alert security,
             and explainable AI analytics. A product of{" "}
             <strong className="text-white">
               Cognisoftoho Technologies Pvt. Ltd.
@@ -44,8 +44,8 @@ export function PublicFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/modules/red-alert" className={styles.link}>
-                RED ALERT Security
+              <Link href="/modules/trackora-alert" className={styles.link}>
+                Trackora Alert Security
               </Link>
             </li>
             <li>

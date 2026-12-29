@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   title: "TRACKORA | Track Smarter. Protect Better.",
   description:
     "Trackora is an enterprise workforce activity, security and AI analytics platform by OHOTECH.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({

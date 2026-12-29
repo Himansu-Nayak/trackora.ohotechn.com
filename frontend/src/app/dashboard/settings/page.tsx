@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Info } from "lucide-react";
+import { OrganisationSettingsClient } from "./OrganisationSettingsClient";
 
 export const metadata: Metadata = {
   title: "Organisation Settings | TRACKORA",
-  description: "Workspace privacy notice, retention, and security settings.",
+  description: "Workspace profile, member permissions, retention, and security settings.",
 };
 
 const SETTING_SECTIONS = [
@@ -40,29 +40,15 @@ const SETTING_SECTIONS = [
 export default function DashboardSettingsPage() {
   return (
     <div className="space-y-6">
-      <div
-        role="note"
-        className="flex items-start gap-3 rounded border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm text-[#1E40AF]"
-      >
-        <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-        <div>
-          <strong>Demonstration Data Preview</strong>
-          <p className="mt-0.5 text-xs leading-relaxed">
-            Settings are displayed as read-only workspace configuration previews
-            until the backend Organisation Settings API is connected.
-          </p>
-        </div>
-      </div>
-
       <div>
         <h1 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#0B1220]">
           Organisation Settings
         </h1>
         <p className="mt-1 text-sm text-[#526075]">
-          Privacy notice governance, retention rules, and tenant workspace
-          configuration.
+          Manage your organisation profile, member roles, and workspace security defaults.
         </p>
       </div>
+      <OrganisationSettingsClient />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {SETTING_SECTIONS.map((item) => (

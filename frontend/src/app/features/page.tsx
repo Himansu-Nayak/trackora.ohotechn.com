@@ -42,11 +42,11 @@ const FEATURE_GROUPS = [
     ],
   },
   {
-    code: "RED ALERT SECURITY",
-    title: "RED ALERT Security",
-    href: "/modules/red-alert",
+    code: "TRACKORA ALERT SECURITY",
+    title: "Trackora Alert Security",
+    href: "/modules/trackora-alert",
     items: [
-      "Enterprise RED ALERT Settings",
+      "Enterprise Trackora Alert Settings",
       "Antivirus & Data Security System",
       "Anti-Hacking System",
       "Customize Your Recording",
@@ -78,7 +78,7 @@ export default function FeaturesPage() {
     <PublicPageLayout
       eyebrow="CAPABILITY MATRIX"
       title="Every Trackora capability organised by governance domain."
-      lead="Inspect the four integrated modules that power workforce visibility, acceptable-use controls, RED ALERT security, and explainable analytics."
+      lead="Inspect the four integrated modules that power workforce visibility, acceptable-use controls, Trackora Alert security, and explainable analytics."
     >
       <div className={styles.gridTwo}>
         {FEATURE_GROUPS.map((group) => (

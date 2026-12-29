@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { ApiClientError, captureLead } from "@/lib/api";
 
 interface FormErrors {
   fullName?: string;
@@ -17,6 +18,8 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   function validate(): FormErrors {
     const next: FormErrors = {};
@@ -35,17 +38,37 @@ export function ContactForm() {
     return next;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
+    setServerError(null);
 
     if (Object.keys(validationErrors).length > 0) {
       setSubmitted(false);
       return;
     }
 
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await captureLead({
+        source: "CONTACT_FORM",
+        organisationName: organisation.trim(),
+        fullName: fullName.trim(),
+        email: email.trim(),
+        message: message.trim(),
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitted(false);
+      setServerError(
+        err instanceof ApiClientError
+          ? err.message
+          : "Unable to submit inquiry right now."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -59,9 +82,19 @@ export function ContactForm() {
           Enterprise Inquiry Form
         </h2>
         <span className="font-mono text-xs font-semibold text-[#526075]">
-          PREVIEW ADAPTER
+          DIRECT LEAD CAPTURE
         </span>
       </div>
+
+      {serverError && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+        >
+          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <p className="text-xs leading-relaxed">{serverError}</p>
+        </div>
+      )}
 
       {submitted && (
         <div
@@ -70,10 +103,10 @@ export function ContactForm() {
         >
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
-            <strong>Inquiry validated locally (Demo Preview).</strong>
+            <strong>Inquiry recorded in Trackora Lead Pipeline.</strong>
             <p className="mt-1 text-xs leading-relaxed">
-              Backend email delivery is not yet connected. Your message was
-              validated in the browser and not transmitted to an external server.
+              Your details have been saved for our Cognisoftoho Technologies
+              team. We will respond shortly.
             </p>
           </div>
         </div>
@@ -201,10 +234,11 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
+        disabled={submitting}
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
       >
         <Send size={15} aria-hidden="true" />
-        <span>Validate Inquiry</span>
+        <span>{submitting ? "Submitting Inquiry..." : "Submit Enterprise Inquiry"}</span>
       </button>
     </form>
   );

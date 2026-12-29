@@ -1,0 +1,21 @@
+[Unit]
+Description=Trackora Next.js Frontend (Isolated Loopback 127.0.0.1:3100)
+After=network.target
+
+[Service]
+Type=simple
+User=trackora
+Group=trackora
+WorkingDirectory=/opt/trackora/frontend/current
+Environment=NODE_ENV=production
+Environment=PORT=3100
+Environment=HOSTNAME=127.0.0.1
+EnvironmentFile=-/opt/trackora/shared/frontend.env
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 3100
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/opt/trackora/logs/frontend.log
+StandardError=append:/opt/trackora/logs/frontend-error.log
+
+[Install]
+WantedBy=multi-user.target

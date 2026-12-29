@@ -1,0 +1,202 @@
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  perspective: 1200px;
+}
+
+.planCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  border: 1px solid #dce2ec;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 24px -12px rgba(11, 18, 32, 0.14),
+    0 4px 8px -4px rgba(11, 18, 32, 0.08);
+  transform: translateY(0) translateZ(0);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.planCard:hover {
+  transform: translateY(-5px);
+  border-color: #b8c4d6;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 22px 40px -16px rgba(11, 18, 32, 0.22),
+    0 8px 16px -8px rgba(11, 18, 32, 0.12);
+}
+
+.planCardFeatured {
+  background: linear-gradient(165deg, #0b1220 0%, #132138 100%);
+  border: 1px solid #283b5c;
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 20px 44px -14px rgba(11, 18, 32, 0.45),
+    0 8px 18px -6px rgba(245, 130, 32, 0.2);
+}
+
+.planCardFeatured:hover {
+  border-color: #f58220;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 28px 52px -14px rgba(11, 18, 32, 0.55),
+    0 12px 24px -8px rgba(245, 130, 32, 0.28);
+}
+
+.featuredRibbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: #f58220;
+  color: #0b1220;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.planCode {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #526075;
+}
+
+.planCardFeatured .planCode {
+  color: #93c5fd;
+}
+
+.planTitle {
+  margin: 8px 0 12px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #0b1220;
+}
+
+.planCardFeatured .planTitle {
+  color: #ffffff;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.priceAmount {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #0b1220;
+}
+
+.planCardFeatured .priceAmount {
+  color: #ffffff;
+}
+
+.priceTax {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #526075;
+}
+
+.planCardFeatured .priceTax {
+  color: #cbd5e1;
+}
+
+.antivirusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: 8px 0 14px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planCardFeatured .antivirusPill {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.planSummary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #526075;
+}
+
+.planCardFeatured .planSummary {
+  color: #cbd5e1;
+}
+
+.planList {
+  margin: 18px 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.planAction {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #0b1220;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 18, 32, 0.18);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.planAction:hover {
+  background: #172238;
+  transform: translateY(-1px);
+}
+
+.planCardFeatured .planAction {
+  background: #f58220;
+  color: #0b1220;
+  box-shadow: 0 6px 16px rgba(245, 130, 32, 0.32);
+}
+
+.planCardFeatured .planAction:hover {
+  background: #ff9436;
+}
+
+@media (max-width: 820px) {
+  .pricingGrid {
+    grid-template-columns: 1fr;
+  }
+}

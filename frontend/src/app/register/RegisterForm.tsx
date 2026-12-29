@@ -2,7 +2,22 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, Building2, Eye, EyeOff, Info } from "lucide-react";
+import {
+  AlertCircle,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Eye,
+  EyeOff,
+  MailCheck,
+  RefreshCw,
+} from "lucide-react";
+import {
+  ApiClientError,
+  registerOrganisation,
+  resendRegistrationOtp,
+  verifyRegistrationOtp,
+} from "@/lib/api";
 
 interface RegisterErrors {
   organisationName?: string;
@@ -21,6 +36,7 @@ function toSlug(value: string): string {
 }
 
 export function RegisterForm() {
+  const [stage, setStage] = useState<"register" | "otp" | "pending_approval">("register");
   const [organisationName, setOrganisationName] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,11 +44,15 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errors, setErrors] = useState<RegisterErrors>({});
-  const [validated, setValidated] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [otp, setOtp] = useState("");
+  const [devOtp, setDevOtp] = useState<string | null>(null);
+  const [provisionedSlug, setProvisionedSlug] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const workspaceSlug = toSlug(organisationName) || "your-organisation";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleRegisterSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next: RegisterErrors = {};
 
@@ -54,25 +74,194 @@ export function RegisterForm() {
     }
 
     setErrors(next);
-    setValidated(Object.keys(next).length === 0);
+    setServerError(null);
+    if (Object.keys(next).length > 0) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await registerOrganisation({
+        organisationName: organisationName.trim(),
+        fullName: fullName.trim(),
+        email: email.trim(),
+        password,
+        acceptedTerms,
+      });
+      setProvisionedSlug(res.organisationSlug);
+      setDevOtp(res.devOtpPreview ?? null);
+      setStage("otp");
+    } catch (err) {
+      setServerError(
+        err instanceof ApiClientError
+          ? err.message
+          : "Unexpected error during organisation registration."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {validated && (
+  async function handleVerifyOtp(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setServerError("Enter the 6-digit verification code sent to your email.");
+      return;
+    }
+    setServerError(null);
+    setSubmitting(true);
+    try {
+      const res = await verifyRegistrationOtp(email.trim(), otp.trim());
+      if (res.organisationSlug) {
+        setProvisionedSlug(res.organisationSlug);
+      }
+      setStage("pending_approval");
+    } catch (err) {
+      setServerError(
+        err instanceof ApiClientError ? err.message : "OTP verification failed."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleResendOtp() {
+    setServerError(null);
+    setSubmitting(true);
+    try {
+      const res = await resendRegistrationOtp(email.trim());
+      setDevOtp(res.devOtpPreview ?? null);
+    } catch (err) {
+      setServerError(
+        err instanceof ApiClientError ? err.message : "Unable to resend OTP."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (stage === "pending_approval") {
+    return (
+      <div className="space-y-4">
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded border border-[#FDE68A] bg-[#FFFBEB] p-5 text-sm text-[#92400E]"
+        >
+          <Clock size={20} className="mt-0.5 shrink-0 text-[#F58220]" aria-hidden="true" />
+          <div>
+            <strong className="text-base text-[#0B1220]">
+              Email Verified — Pending Admin Approval
+            </strong>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
+              Your work email <span className="font-mono font-semibold">{email}</span> is
+              verified and workspace{" "}
+              <span className="font-mono font-semibold">{provisionedSlug}</span>{" "}
+              has been submitted to the Trackora Admin Panel. Once an
+              administrator approves your registration, you can sign in and
+              activate your license.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/login"
+          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#111D30]"
+        >
+          Go to Sign In
+        </Link>
+      </div>
+    );
+  }
+
+  if (stage === "otp") {
+    return (
+      <form onSubmit={handleVerifyOtp} noValidate className="space-y-4">
         <div
           role="status"
           className="flex items-start gap-3 rounded border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm text-[#1E40AF]"
         >
-          <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <MailCheck size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
-            <strong>Registration endpoint pending (Preview Mode).</strong>
+            <strong>Verify your work email</strong>
             <p className="mt-1 text-xs leading-relaxed">
-              Workspace details for{" "}
-              <span className="font-mono font-semibold">{workspaceSlug}</span>{" "}
-              passed client validation. Backend provisioning will activate once
-              Phase 6 backend registration is connected.
+              We sent a 6-digit verification code to{" "}
+              <span className="font-mono font-semibold">{email}</span>. Enter it
+              below to submit your workspace for Admin approval.
             </p>
+          </div>
+        </div>
+
+        {devOtp && (
+          <div
+            role="note"
+            className="rounded border border-[#FDE68A] bg-[#FFFBEB] p-3 font-mono text-xs text-[#92400E]"
+          >
+            Local Dev Mode OTP Preview: <strong>{devOtp}</strong>
+          </div>
+        )}
+
+        {serverError && (
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+          >
+            <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <p className="text-xs leading-relaxed">{serverError}</p>
+          </div>
+        )}
+
+        <div>
+          <label
+            htmlFor="reg-otp"
+            className="mb-1.5 block text-sm font-semibold text-[#172238]"
+          >
+            6-Digit Email OTP
+          </label>
+          <input
+            id="reg-otp"
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+            className="w-full rounded-[2px] border border-[#E4E8EE] px-3.5 py-2.5 font-mono text-base tracking-[0.3em] text-[#172238] focus:border-[#0B1220] focus:outline-2 focus:outline-[#F58220]"
+            placeholder="000000"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#111D30] disabled:opacity-60"
+        >
+          <CheckCircle2 size={16} aria-hidden="true" />
+          <span>{submitting ? "Verifying..." : "Verify Email & Submit for Approval"}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleResendOtp}
+          disabled={submitting}
+          className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-[2px] border border-[#E4E8EE] bg-white px-4 py-2 text-xs font-semibold text-[#172238] hover:bg-[#F5F6F8] disabled:opacity-60"
+        >
+          <RefreshCw size={14} aria-hidden="true" />
+          <span>Resend Verification Code</span>
+        </button>
+      </form>
+    );
+  }
+
+  return (
+    <form onSubmit={handleRegisterSubmit} noValidate className="space-y-4">
+      {serverError && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+        >
+          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <div>
+            <strong>Registration failed</strong>
+            <p className="mt-1 text-xs leading-relaxed">{serverError}</p>
           </div>
         </div>
       )}
@@ -91,18 +280,14 @@ export function RegisterForm() {
           value={organisationName}
           onChange={(e) => setOrganisationName(e.target.value)}
           aria-invalid={Boolean(errors.organisationName)}
-          aria-describedby={errors.organisationName ? "reg-org-error" : "reg-org-slug"}
           className="w-full rounded-[2px] border border-[#E4E8EE] px-3.5 py-2.5 text-sm text-[#172238] focus:border-[#0B1220] focus:outline-2 focus:outline-[#F58220]"
           placeholder="OHOTECH Enterprise"
         />
-        <p id="reg-org-slug" className="mt-1 font-mono text-xs text-[#526075]">
-          Workspace slug: {workspaceSlug}
+        <p className="mt-1 font-mono text-[11px] text-[#526075]">
+          Workspace slug: <span className="font-semibold">{workspaceSlug}</span>
         </p>
         {errors.organisationName && (
-          <p
-            id="reg-org-error"
-            className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]"
-          >
+          <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]">
             <AlertCircle size={14} aria-hidden="true" />
             {errors.organisationName}
           </p>
@@ -120,19 +305,14 @@ export function RegisterForm() {
           id="reg-name"
           name="fullName"
           type="text"
-          autoComplete="name"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           aria-invalid={Boolean(errors.fullName)}
-          aria-describedby={errors.fullName ? "reg-name-error" : undefined}
           className="w-full rounded-[2px] border border-[#E4E8EE] px-3.5 py-2.5 text-sm text-[#172238] focus:border-[#0B1220] focus:outline-2 focus:outline-[#F58220]"
-          placeholder="Priya Nair"
+          placeholder="Himansu Nayak"
         />
         {errors.fullName && (
-          <p
-            id="reg-name-error"
-            className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]"
-          >
+          <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]">
             <AlertCircle size={14} aria-hidden="true" />
             {errors.fullName}
           </p>
@@ -154,15 +334,11 @@ export function RegisterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "reg-email-error" : undefined}
           className="w-full rounded-[2px] border border-[#E4E8EE] px-3.5 py-2.5 text-sm text-[#172238] focus:border-[#0B1220] focus:outline-2 focus:outline-[#F58220]"
           placeholder="admin@company.com"
         />
         {errors.email && (
-          <p
-            id="reg-email-error"
-            className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]"
-          >
+          <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]">
             <AlertCircle size={14} aria-hidden="true" />
             {errors.email}
           </p>
@@ -185,24 +361,20 @@ export function RegisterForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             aria-invalid={Boolean(errors.password)}
-            aria-describedby={errors.password ? "reg-password-error" : undefined}
             className="w-full rounded-[2px] border border-[#E4E8EE] px-3.5 py-2.5 pr-11 text-sm text-[#172238] focus:border-[#0B1220] focus:outline-2 focus:outline-[#F58220]"
-            placeholder="Create a strong password"
+            placeholder="Minimum 12 characters"
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-[#526075] hover:text-[#0B1220] focus-visible:outline-2 focus-visible:outline-[#F58220]"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-[#526075] hover:text-[#0B1220]"
           >
             {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
           </button>
         </div>
         {errors.password && (
-          <p
-            id="reg-password-error"
-            className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]"
-          >
+          <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#B42318]">
             <AlertCircle size={14} aria-hidden="true" />
             {errors.password}
           </p>
@@ -240,17 +412,22 @@ export function RegisterForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
+        disabled={submitting}
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] disabled:opacity-60"
       >
         <Building2 size={16} aria-hidden="true" />
-        <span>Create Organisation Workspace</span>
+        <span>
+          {submitting
+            ? "Sending Verification OTP..."
+            : "Create Organisation Workspace"}
+        </span>
       </button>
 
       <p className="border-t border-[#E4E8EE] pt-4 text-center text-sm text-[#526075]">
         Already registered?{" "}
         <Link
           href="/login"
-          className="font-semibold text-[#0B1220] underline decoration-[#F58220] underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#F58220]"
+          className="font-semibold text-[#0B1220] underline decoration-[#F58220] underline-offset-4"
         >
           Sign in
         </Link>

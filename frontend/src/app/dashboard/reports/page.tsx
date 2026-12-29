@@ -25,8 +25,8 @@ const REPORT_TEMPLATES = [
   },
   {
     code: "RPT-03",
-    title: "RED ALERT Incident & Posture Digest",
-    module: "Module 03 · RED ALERT",
+    title: "Trackora Alert Incident & Posture Digest",
+    module: "Module 03 · TRACKORA ALERT",
     format: "JSON / PDF (Pending Export API)",
     description:
       "Authentication anomalies, incident resolution metrics, and managed device encryption posture.",

@@ -12,7 +12,7 @@ import {
 import styles from "./HeroWorkspaceDemo.module.css";
 
 interface DemoPane {
-  id: "activity" | "controls" | "red-alert" | "analytics";
+  id: "activity" | "controls" | "trackora-alert" | "analytics";
   shortLabel: string;
   title: string;
   metric: string;
@@ -67,8 +67,8 @@ const PANES: DemoPane[] = [
     icon: LockKeyhole,
   },
   {
-    id: "red-alert",
-    shortLabel: "03 RED ALERT",
+    id: "trackora-alert",
+    shortLabel: "03 TRACKORA ALERT",
     title: "Security & Incident Triage",
     metric: "02 Alerts Open (Demo)",
     accent: "#A34BBB",

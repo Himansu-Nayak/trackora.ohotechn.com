@@ -1,0 +1,91 @@
+name: Trackora CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feature/**"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan tracked source files for hardcoded secrets
+        run: |
+          if grep -rnE '(re_[A-Za-z0-9_]{12,}|cfsk_ma_prod_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----|sk_live_[0-9a-zA-Z]{16,})' \
+            backend/trackora-api/src frontend/src scripts docs 2>/dev/null; then
+            echo "ERROR: Potential secret detected!"
+            exit 1
+          fi
+          echo "Secret scan passed: 0 secrets detected."
+
+  frontend:
+    name: Frontend Typecheck, Lint, Build & Playwright
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npm run lint
+      - name: Next.js production build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright UI & responsive tests
+        run: npx playwright test e2e/trackora.spec.ts
+
+  backend:
+    name: Backend Build, Flyway & PostgreSQL Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: trackora_phase13_test
+          POSTGRES_USER: trackora_app
+          POSTGRES_PASSWORD: trackora_ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend/trackora-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+          cache: "maven"
+      - name: Grant executable bit to mvnw
+        run: chmod +x mvnw
+      - name: Run Maven unit & PostgreSQL integration tests
+        env:
+          TEST_DB_URL: jdbc:postgresql://127.0.0.1:5432/trackora_phase13_test
+          TEST_DB_USERNAME: trackora_app
+          DB_PASSWORD: trackora_ci_test_password
+          STORE_LICENSE_ENC_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+          STORE_LICENSE_HMAC_KEY: ZmVkY2JhOTg3NjU0MzIxMGZlZGNiYTk4NzY1NDMyMTA=
+          CASHFREE_LIVE_CHECKOUT_ENABLED: "false"
+        run: ./mvnw test

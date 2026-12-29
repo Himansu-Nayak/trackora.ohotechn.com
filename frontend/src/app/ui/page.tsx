@@ -19,7 +19,7 @@ const BRAND_SWATCHES = [
 const MODULE_SWATCHES = [
   { name: "Module 01 · Activity", hex: "#E94F54" },
   { name: "Module 02 · Controls", hex: "#268FE0" },
-  { name: "Module 03 · RED ALERT", hex: "#A34BBB" },
+  { name: "Module 03 · TRACKORA ALERT", hex: "#A34BBB" },
   { name: "Module 04 · AI Analytics", hex: "#E99B25" },
 ];
 
