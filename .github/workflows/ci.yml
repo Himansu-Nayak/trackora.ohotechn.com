@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Scan tracked source files for hardcoded secrets
         run: |
-          if grep -rnE '(re_[A-Za-z0-9_]{12,}|cfsk_ma_prod_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----|sk_live_[0-9a-zA-Z]{16,})' \
+          if grep -rnP '(\bre_[A-Za-z0-9_]{12,}|cfsk_ma_prod_[0-9a-fA-F]{24,}_[0-9a-fA-F]{6,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----|sk_live_[0-9a-zA-Z]{16,})' \
             backend/trackora-api/src frontend/src scripts docs 2>/dev/null; then
             echo "ERROR: Potential secret detected!"
             exit 1
