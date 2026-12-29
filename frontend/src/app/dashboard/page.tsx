@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { DEMO_AUDIT_ROWS, DEMO_KPIS } from "./demoData";
+import { LiveWorkspaceBanner } from "./LiveWorkspaceBanner";
 
 export const metadata: Metadata = {
   title: "Workspace Overview | TRACKORA",
@@ -26,9 +27,9 @@ const MODULE_LINKS = [
   },
   {
     code: "MODULE 03",
-    title: "RED ALERT Security",
+    title: "Trackora Alert Security",
     desc: "Security alerts, incident assignment, and encrypted backups.",
-    href: "/modules/red-alert",
+    href: "/modules/trackora-alert",
     accent: "#A34BBB",
   },
   {
@@ -43,19 +44,7 @@ const MODULE_LINKS = [
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
-      <div
-        role="note"
-        className="flex items-start gap-3 rounded border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm text-[#1E40AF]"
-      >
-        <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-        <div>
-          <strong>Demonstration Data Preview</strong>
-          <p className="mt-0.5 text-xs leading-relaxed">
-            Metrics and audit rows below use local typed demonstration fixtures
-            until the authenticated Spring Boot API is connected.
-          </p>
-        </div>
-      </div>
+      <LiveWorkspaceBanner />
 
       <section aria-labelledby="dash-heading">
         <h1

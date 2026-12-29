@@ -32,9 +32,9 @@ const PRODUCT_ITEMS: NavDropdownItem[] = [
   },
   {
     code: "SEC",
-    title: "RED ALERT Security",
+    title: "Trackora Alert Security",
     description: "Security alerts, incident workflows, backups, and access controls.",
-    href: "/modules/red-alert",
+    href: "/modules/trackora-alert",
     accent: "#A34BBB",
   },
   {
@@ -65,7 +65,7 @@ const SOLUTION_ITEMS: NavDropdownItem[] = [
     code: "SEC",
     title: "Incident & DLP Readiness",
     description: "Monitor authentication anomalies and endpoint protection posture.",
-    href: "/modules/red-alert",
+    href: "/modules/trackora-alert",
     accent: "#A34BBB",
   },
   {

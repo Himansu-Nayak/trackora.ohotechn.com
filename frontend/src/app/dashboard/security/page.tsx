@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 import { SecurityWorkspaceClient } from "./SecurityWorkspaceClient";
 
 export const metadata: Metadata = {
-  title: "Module 03 · RED ALERT Security | TRACKORA",
+  title: "Module 03 · Trackora Alert Security | TRACKORA",
   description:
     "Security alerts, incident assignment, device posture, and backup retention.",
 };
@@ -20,14 +20,14 @@ export default function DashboardSecurityPage() {
           <strong>Demonstration Data Preview</strong>
           <p className="mt-0.5 text-xs leading-relaxed">
             Alerts, device posture, and triage actions update local browser state
-            only until the backend RED ALERT API is connected.
+            only until the backend Trackora Alert API is connected.
           </p>
         </div>
       </div>
 
       <div>
         <span className="font-mono text-xs font-semibold text-[#A34BBB]">
-          MODULE 03 · RED ALERT SECURITY
+          MODULE 03 · TRACKORA ALERT SECURITY
         </span>
         <h1 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#0B1220]">
           Security Alerts, Incidents &amp; Device Posture

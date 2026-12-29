@@ -94,17 +94,17 @@ const MODULES: TrackoraModule[] = [
     ],
   },
   {
-    categoryLabel: "RED ALERT SECURITY",
-    subtitle: "RED ALERT & Security",
-    title: "RED ALERT Settings, Configurations & Add-ons",
+    categoryLabel: "TRACKORA ALERT SECURITY",
+    subtitle: "TRACKORA ALERT & SECURITY",
+    title: "Trackora Alert Settings, Configurations & Add-ons",
     description:
       "Configure enterprise threat protection, recording customization, chartical reporting, and activity backups.",
-    href: "/modules/red-alert",
+    href: "/modules/trackora-alert",
     accent: "security",
     accentHex: "#A34BBB",
     icon: ShieldAlert,
     capabilities: [
-      "Enterprise RED ALERT Settings",
+      "Enterprise Trackora Alert Settings",
       "Antivirus & Data Security System",
       "Anti-Hacking System",
       "Customize Your Recording",
@@ -156,7 +156,7 @@ const MODULES: TrackoraModule[] = [
 const PLATFORM_PILLARS = [
   { icon: Users, label: "ENTERPRISE WORKFORCE GOVERNANCE" },
   { icon: Monitor, label: "REAL-TIME ACTIVITY VISIBILITY" },
-  { icon: ShieldCheck, label: "RED ALERT DATA PROTECTION" },
+  { icon: ShieldCheck, label: "TRACKORA ALERT DATA PROTECTION" },
   { icon: BrainCircuit, label: "AI-BASED INTEGRITY ANALYTICS" },
 ];
 
@@ -216,7 +216,7 @@ export default function Home() {
 
             <p className={styles.heroLead}>
               Trackora unites authorised employee activity visibility,
-              department policy controls, RED ALERT security, and explainable AI
+              department policy controls, Trackora Alert security, and explainable AI
               workforce analytics in one multi-tenant enterprise platform.
             </p>
 
@@ -438,7 +438,7 @@ export default function Home() {
               </h2>
               <p>
                 Review capability specifications across Workforce Activity,
-                Policy Controls, RED ALERT Security, and AI Analytics.
+                Policy Controls, Trackora Alert Security, and AI Analytics.
               </p>
             </div>
 

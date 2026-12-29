@@ -31,7 +31,7 @@
 ## 🌟 Key Features
 
 ### 1. Enterprise Design System & Public Platform
-- **Brand & Palette Tokens:** Built on Midnight Navy (`#0B1220`), Deep Slate (`#111D30`), Trackora Orange (`#F58220`), Signal Blue (`#268FE0`), Soft Silver (`#E8EDF4`), and Surface (`#F5F6F8`), paired with module-specific accents (`#E94F54` Activity, `#268FE0` Controls, `#A34BBB` RED ALERT, `#E99B25` AI Analytics).
+- **Brand & Palette Tokens:** Built on Midnight Navy (`#0B1220`), Deep Slate (`#111D30`), Trackora Orange (`#F58220`), Signal Blue (`#268FE0`), Soft Silver (`#E8EDF4`), and Surface (`#F5F6F8`), paired with module-specific accents (`#E94F54` Activity, `#268FE0` Controls, `#A34BBB` TRACKORA ALERT, `#E99B25` AI Analytics).
 - **Typography Hierarchy:** Combines `Space Grotesk` for headings, `Inter` for interface and body copy, and `JetBrains Mono` for technical identifiers, telemetry timestamps, and audit codes.
 - **Accessibility & Responsive Craft:** Designed for WCAG 2.2 AA compliance across desktop (`1440px+`), tablet (`768px`), and mobile (`360px`–`390px`) viewports with keyboard-accessible navigation and reduced-motion support.
 
@@ -43,9 +43,9 @@
 - **Proactive Restriction & Reporting:** Covers WhatsApp activity reports, email recording delivery, server recording uploads, network-level activity checks, unwanted website blocking, personal-work restrictions, keyword tracking, and objectionable keyword detection.
 - **Policy Governance:** Dedicated `/modules/controls` and `/dashboard/policies` interfaces for policy creation, rule assignments, website/application restrictions, and exception workflows.
 
-### 4. Module 03 — RED ALERT (`#A34BBB`)
-- **Security & Incident Readiness:** Includes Enterprise RED ALERT settings, antivirus and data security systems, anti-hacking protection, recording customisation, dual graphical/chart outputs, employee activity backups, and additional security layers.
-- **Security Operations:** Dedicated `/modules/red-alert` and `/dashboard/security` workspaces for alert triage, incident tracking, device posture, security settings, and audit history.
+### 4. Module 03 — TRACKORA ALERT (`#A34BBB`)
+- **Security & Incident Readiness:** Includes Enterprise Trackora Alert settings, antivirus and data security systems, anti-hacking protection, recording customisation, dual graphical/chart outputs, employee activity backups, and additional security layers.
+- **Security Operations:** Dedicated `/modules/trackora-alert` and `/dashboard/security` workspaces for alert triage, incident tracking, device posture, security settings, and audit history.
 
 ### 5. Module 04 — AI-Based Employee Analytics (`#E99B25`)
 - **Explainable Workforce Intelligence:** Covers web reputation, web presence, online integrity, unethical activity ratios, employee trustworthiness indicators, data leakage/hacking risk signals, work professionalism, and system/resource misuse insights.
@@ -157,7 +157,7 @@ cd backend/trackora-api
 ### Dedicated Module Routes
 - `/modules/activity` — Module 01: Record, Capture & Monitor Employee Activities
 - `/modules/controls` — Module 02: Control, Restrict & Stop Unwanted Activities
-- `/modules/red-alert` — Module 03: RED ALERT Settings, Configurations & Add-ons
+- `/modules/trackora-alert` — Module 03: Trackora Alert Settings, Configurations & Add-ons
 - `/modules/analytics` — Module 04: AI-Based Employee Analytics
 
 ### Authenticated Enterprise Workspace Routes

@@ -37,7 +37,7 @@ export function SecurityWorkspaceClient() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#E4E8EE] bg-white p-4">
-        <div role="tablist" aria-label="RED ALERT sections" className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Trackora Alert sections" className="flex flex-wrap gap-2">
           {(
             [
               { key: "ALERTS", label: `Alerts & Incidents (${alerts.length})` },
@@ -186,7 +186,7 @@ export function SecurityWorkspaceClient() {
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-[#526075]">
               Live backup scheduling and endpoint security integrations will
-              activate once the backend RED ALERT service is connected.
+              activate once the backend Trackora Alert service is connected.
             </p>
           </article>
         </div>

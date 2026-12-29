@@ -12,7 +12,7 @@ export default function LoginPage() {
     <AuthLayout
       eyebrow="WORKSPACE ACCESS"
       asideTitle="Sign in to your isolated organisation workspace."
-      asideDescription="Access workforce activity summaries, policy controls, RED ALERT security incidents, and explainable team analytics."
+      asideDescription="Access workforce activity summaries, policy controls, Trackora Alert security incidents, and explainable team analytics."
       formTitle="Sign In"
       formSubtitle="Use your organisation work email and password."
     >

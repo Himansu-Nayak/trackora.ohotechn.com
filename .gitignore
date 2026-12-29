@@ -17,6 +17,10 @@ target/
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+*.pass
+backups/
 
 # Build outputs
 dist/
@@ -36,3 +40,7 @@ coverage/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Playwright test outputs
+test-results/
+playwright-report/

@@ -48,14 +48,23 @@ const WORKSPACE_LINKS: NavItem[] = [
 const MODULE_LINKS: NavItem[] = [
   { label: "Workforce Activity", href: "/dashboard/activity", icon: Activity },
   { label: "Policy Controls", href: "/dashboard/policies", icon: LockKeyhole },
-  { label: "RED ALERT Security", href: "/dashboard/security", icon: ShieldAlert },
+  { label: "Trackora Alert Security", href: "/dashboard/security", icon: ShieldAlert },
   { label: "AI Analytics", href: "/dashboard/analytics", icon: BrainCircuit },
 ];
 
 const GOVERNANCE_LINKS: NavItem[] = [
+  { label: "Approvals & Leads", href: "/dashboard/approvals", icon: ShieldAlert },
+  { label: "CRM Pipeline", href: "/dashboard/crm", icon: Building2 },
+  { label: "Workflows", href: "/dashboard/workflows", icon: Activity },
+  { label: "Documents", href: "/dashboard/documents", icon: FileBarChart2 },
+  { label: "Support Tickets", href: "/dashboard/support", icon: Bell },
   { label: "Reports", href: "/dashboard/reports", icon: FileBarChart2 },
   { label: "Audit Logs", href: "/dashboard/audit-logs", icon: FileClock },
+  { label: "Billing & Invoices", href: "/dashboard/billing", icon: CreditCard },
+  { label: "Software Store", href: "/dashboard/software", icon: Monitor },
   { label: "Subscription", href: "/dashboard/subscription", icon: CreditCard },
+  { label: "Admin Revenue", href: "/admin/revenue", icon: CreditCard },
+  { label: "Admin Software", href: "/admin/software", icon: Monitor },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 

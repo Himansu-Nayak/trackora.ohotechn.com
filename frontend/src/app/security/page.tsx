@@ -7,7 +7,7 @@ import styles from "@/app/components/layout/PublicPageLayout.module.css";
 export const metadata: Metadata = {
   title: "Enterprise Security | TRACKORA",
   description:
-    "Trackora security architecture: tenant isolation, role-based access control, session security, and RED ALERT auditability.",
+    "Trackora security architecture: tenant isolation, role-based access control, session security, and Trackora Alert auditability.",
 };
 
 const SECURITY_CONTROLS = [
@@ -51,12 +51,12 @@ export default function SecurityPage() {
       </div>
 
       <aside className={styles.callout}>
-        <h2 className={styles.calloutTitle}>Explore Module 03 — RED ALERT</h2>
+        <h2 className={styles.calloutTitle}>Explore Module 03 — Trackora Alert</h2>
         <p className={styles.calloutBody}>
           Review how Trackora structures suspicious sign-in alerts, incident
           assignment, device posture, and encrypted activity backups.
         </p>
-        <Link href="/modules/red-alert" className={styles.cardLink}>
+        <Link href="/modules/trackora-alert" className={styles.cardLink}>
           <span>Inspect Module 03</span>
           <ArrowRight size={14} aria-hidden="true" />
         </Link>

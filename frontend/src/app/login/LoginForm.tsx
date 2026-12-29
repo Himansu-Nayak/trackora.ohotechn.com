@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, Eye, EyeOff, Info, LogIn } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { AlertCircle, Eye, EyeOff, LogIn } from "lucide-react";
+import { ApiClientError, loginUser } from "@/lib/api";
 
 interface LoginErrors {
   email?: string;
@@ -10,13 +12,15 @@ interface LoginErrors {
 }
 
 export function LoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<LoginErrors>({});
-  const [validated, setValidated] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next: LoginErrors = {};
 
@@ -28,24 +32,37 @@ export function LoginForm() {
     }
 
     setErrors(next);
-    setValidated(Object.keys(next).length === 0);
+    setServerError(null);
+    if (Object.keys(next).length > 0) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await loginUser(email.trim(), password);
+      router.push("/dashboard");
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        setServerError(err.message);
+      } else {
+        setServerError("Unexpected error while signing in.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      {validated && (
+      {serverError && (
         <div
-          role="status"
-          className="flex items-start gap-3 rounded border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-sm text-[#1E40AF]"
+          role="alert"
+          className="flex items-start gap-3 rounded border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
         >
-          <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
           <div>
-            <strong>Authentication endpoint pending (Preview Mode).</strong>
-            <p className="mt-1 text-xs leading-relaxed">
-              Credentials passed client validation. Live sign-in will connect to
-              the backend HttpOnly session endpoint once Phase 6 backend
-              authentication is enabled. No session was created.
-            </p>
+            <strong>Sign-in failed</strong>
+            <p className="mt-1 text-xs leading-relaxed">{serverError}</p>
           </div>
         </div>
       )}
@@ -81,12 +98,20 @@ export function LoginForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="login-password"
-          className="mb-1.5 block text-sm font-semibold text-[#172238]"
-        >
-          Password
-        </label>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <label
+            htmlFor="login-password"
+            className="block text-sm font-semibold text-[#172238]"
+          >
+            Password
+          </label>
+          <Link
+            href="/forgot-password"
+            className="text-xs font-semibold text-[#0B1220] underline decoration-[#F58220] underline-offset-4 hover:text-[#F58220]"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <div className="relative">
           <input
             id="login-password"
@@ -122,10 +147,11 @@ export function LoginForm() {
 
       <button
         type="submit"
-        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
+        disabled={submitting}
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#0B1220] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#111D30] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F58220]"
       >
         <LogIn size={16} aria-hidden="true" />
-        <span>Sign In to Workspace</span>
+        <span>{submitting ? "Signing In..." : "Sign In to Workspace"}</span>
       </button>
 
       <p className="border-t border-[#E4E8EE] pt-4 text-center text-sm text-[#526075]">

@@ -1,0 +1,9 @@
+# TRACKORA — PHASE 15.6 CASHFREE MERCHANT SECURITY
+
+**Status:** `PARTIAL` (Safety gate & secret scan `PASS`; Key rotation & replacement keys `BLOCKED`)
+
+`SECURITY_WARNING: EXISTING_PRODUCTION_CREDENTIAL_NOT_CONFIRMED_ROTATED.`
+
+- `CASHFREE_LIVE_CHECKOUT_ENABLED` defaults to `false` (`BLOCKED_LIVE_CHECKOUT_DISABLED`).
+- `CASHFREE_APP_ID=False`, `CASHFREE_SECRET_KEY=False`.
+- `.\scripts\scan_secrets.ps1`: `SECRET SCAN PASSED: 0 secrets detected.`

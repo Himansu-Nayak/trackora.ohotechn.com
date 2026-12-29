@@ -1,0 +1,24 @@
+# TRACKORA — MASTER IMPLEMENTATION STATUS
+
+**Company:** COGNISOFTOHO TECHNOLOGIES PRIVATE LIMITED  
+**Domain:** `https://trackora.ohotechn.com`  
+**Branch:** `feature/saas-foundation`  
+**Last Updated:** 2026-12-29
+
+---
+
+| Module / Phase | Status | Evidence & Notes |
+|---|---|---|
+| Core SaaS Backend & Frontend (`Phases 1–14`) | `PASS` | Spring Boot + Next.js (`49` static routes) |
+| Commercial Pricing, 10-Day Trial & 3-Day Grace (`Phase 15–15.1`) | `PASS` | `SubscriptionDateCalculator`, `TrialService`, `SubscriptionEntitlementService` enforced on paid write APIs |
+| PostgreSQL 17.8 & Flyway `V1–V17` (`Phase 16 / 23`) | `PASS` | Executed against isolated disposable PostgreSQL 17.8 (`127.0.0.1:55432`, `trackora_phase13_test`, least-privilege role `trackora_app`); Flyway `V1`–`V17` & Hibernate `ddl-auto=validate` passed; `TrackoraApiApplicationTests` (`1/1`) & `TrackoraPostgresIntegrationTest` (`6/6`) passed with `0` skipped |
+| Performance Audit & Optimization (`Phase 23 — COMPLETE`) | `PASS` | `V17__phase23_performance_indexes.sql` (`software_license_deliveries` `0.785 ms` -> `0.104 ms`), SQL `COUNT`/`SUM` in `PlatformAnalyticsController` & `AdminSoftwareStoreController.getSummary()`, bounded `PageRequest` pagination (`size<=500`), HTTP gzip compression & `CacheConfig` (`storeCatalogue` public cache); authenticated `1/10/25` concurrency benchmarks across 17 endpoints (`2,975` requests, `0%` error rate, cross-tenant PDF `404`, `EMPLOYEE`->admin `401`), `146/146` backend tests (`0` skipped), `tsc`/`lint`/`build` (`49/49`), Playwright (`5/5` UI + `2/2` `E2E_LIVE_BACKEND=1`), `scan_secrets.ps1` (`0` secrets) |
+| Production Readiness & Sandbox Acceptance (`Phase 24`) | `PARTIAL` | `.env.example`, `.gitignore` (`*.key`/`*.pem`/`*.pass`/`backups/`), `ClamAvInstallerSecurityScanner` (clean/infected/unavailable fail-closed), `@Scheduled` `PaymentReconciliationService`, `pg_dump` + SHA-256 + `psql` restore (`17` migrations), `147/147` backend tests (`0` skipped) on PG 17.8 with test-only AES-GCM/HMAC keys, `tsc`/`lint`/`build` (`49/49`), Playwright (`5/5` UI + `2/2` live backend), `scan_secrets.ps1` (`0` secrets); external Cashfree sandbox keys, `RESEND_API_KEY`/`MAIL_HOST`, persistent `STORE_LICENSE_ENC_KEY`/`HMAC_KEY`, `clamscan` binary, signed MSI & supplier mapping `BLOCKED` |
+| Auth, Verification, Password Reset, Sessions & RBAC (`Phase 17`) | `PASS` | Atomic OTP consumption, `UserSession` revocation, `SecurityConfig` |
+| Organisation Management, Admin Approval & Multi-Tenancy (`Phase 18`) | `PASS` | `OrganisationStateTransitionValidator`, `/suspend` & `/reactivate`, `/staff/{id}/role`, `/dashboard/settings` & `/dashboard/approvals` |
+| Subscription, Trial, Entitlement, Usage Limits & Billing (`Phase 19`) | `PASS` | `AdminBillingController` plan config & audit logs, `GET /api/v1/billing/usage`, `TrialAndExpiryScheduler` (`Clock` + `graceEndsAt`), `Billing` UI usage bars & payment history |
+| Cashfree Payment Gateway, Refunds & Reconciliation (`Phase 20 / 20.1`) | `PARTIAL` | `recordPayment` self-verification blocked, `PaymentReconciliationService`, `initiateAdminRefund` (`totalRefundedPaise` fixed), webhook `order_id` scoping; `.env` has `CASHFREE_APP_ID` + `CASHFREE_SECRET_KEY` (`cfsk_ma_prod_*`) with `CASHFREE_LIVE_CHECKOUT_ENABLED=false` (live payments disabled); live Cashfree Sandbox `BLOCKED` pending `cfsk_ma_test_...` keys |
+| Financial Ops, Tax Eligibility, A4 PDFs, Credit/Debit Notes & GST Reporting (`Phase 21 / 21.3.2`) | `PARTIAL` | `V12`–`V13`, `SupplierTaxProfileService` (`5/5`), `FinancialDocumentNumberService`, `FinancialPdfService` (`4/4` Java + `4/4` `pypdf 7.4.2` `strict=True`), `FinancialOperationsService` (`4/4`); `E2E_LIVE_BACKEND=1`, supplier GSTIN/SAC, GL Chart of Accounts & E-Invoice IRP `BLOCKED` |
+| Software Store, Supplier Asset Integration & Security (`Phase 22 / 22.8`) | `PARTIAL` | `V14`–`V16` (`MANUAL_REVIEW` + `filename_aliases`) & `TrackoraPostgresIntegrationTest` (`6/6`) verified against PostgreSQL 17.8; `SupplierAssetIntakeService`, SHA-256 MSI deduplication, download-token TOCTOU re-validation, `/admin/software` & `/dashboard/software` review/mapping status (checkout & public downloads disabled), `147/147` backend tests (`0` failures, `0` skipped), `tsc`/`lint`/`build` (`49/49`), Playwright (`5` passed, `2` skipped); `STORE_LICENSE_ENC_KEY`/`HMAC_KEY` configured in Git-ignored `.env`, real `Trackora 1150 License Keys.xlsx` mapping & import, Authenticode-signed MSI (`NotSigned`) & live SMTP/Cashfree `BLOCKED` |
+| Email Delivery (`Resend` / SMTP) | `PARTIAL` | Outbox persistence verified; `RESEND_API_KEY` configured in Git-ignored `.env`; `GET /domains` returned `HTTP 401` and `EmailDeliveryService` live send returned `HTTP 403` (`onboarding@resend.dev` requires verified sending domain in Resend for external recipients) |
+| Secret Scan (`scan_secrets.ps1`) | `PASS` | `0` secrets detected |

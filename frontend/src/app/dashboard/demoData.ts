@@ -10,7 +10,7 @@ export interface DemoNotification {
   title: string;
   detail: string;
   time: string;
-  module: "ACTIVITY" | "CONTROLS" | "RED ALERT" | "ANALYTICS";
+  module: "ACTIVITY" | "CONTROLS" | "TRACKORA ALERT" | "ANALYTICS";
 }
 
 export interface DemoKpiCard {
@@ -55,10 +55,10 @@ export const DEMO_NOTIFICATIONS: DemoNotification[] = [
   },
   {
     id: "notif-2",
-    title: "RED ALERT Sign-In Review (Demo)",
+    title: "Trackora Alert Sign-In Review (Demo)",
     detail: "2 failed sign-in attempts detected on managed workstation WS-042.",
     time: "34m ago",
-    module: "RED ALERT",
+    module: "TRACKORA ALERT",
   },
   {
     id: "notif-3",
@@ -114,7 +114,7 @@ export const DEMO_AUDIT_ROWS: DemoAuditRow[] = [
     timestamp: "2026-12-24 09:15 UTC",
     actor: "Security Admin",
     action: "Assigned failed-login alert WS-042 for review",
-    module: "RED ALERT",
+    module: "TRACKORA ALERT",
     status: "Review",
   },
   {
@@ -166,7 +166,7 @@ export const DEMO_DEPARTMENTS: DemoDepartment[] = [
     name: "Security",
     leadRole: "Security Admin",
     memberCount: 8,
-    policyProfile: "Restricted RED ALERT Profile",
+    policyProfile: "Restricted Trackora Alert Profile",
   },
   {
     id: "DEPT-HR",
@@ -513,7 +513,7 @@ export const DEMO_AI_INSIGHTS: DemoExplainableInsight[] = [
     department: "Operations",
     measuredFact: "2 failed sign-in events on WS-OPS-011 outside scheduled shift window.",
     inferredIndicator: "Credential hygiene review recommended for shared shift workstation.",
-    supportingEvidence: "RED ALERT event ALT-901 + session audit log AUD-1041.",
+    supportingEvidence: "Trackora Alert event ALT-901 + session audit log AUD-1041.",
     reviewStatus: "Human Review Required",
   },
 ];

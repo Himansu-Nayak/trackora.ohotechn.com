@@ -1,0 +1,16 @@
+{
+  "name": "TRACKORA Enterprise SaaS",
+  "short_name": "TRACKORA",
+  "description": "Track Smarter. Protect Better. Enterprise workforce intelligence, policy controls, Trackora Alert security, and in-built antivirus.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#F58220",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

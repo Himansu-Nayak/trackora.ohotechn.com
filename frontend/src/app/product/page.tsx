@@ -24,10 +24,10 @@ const MODULE_SUMMARY = [
     href: "/modules/controls",
   },
   {
-    code: "RED ALERT SECURITY",
-    title: "RED ALERT Security",
+    code: "TRACKORA ALERT SECURITY",
+    title: "Trackora Alert Security",
     body: "Suspicious authentication alerts, incident management, device security posture, encrypted backups, and immutable audit trails.",
-    href: "/modules/red-alert",
+    href: "/modules/trackora-alert",
   },
   {
     code: "AI ANALYTICS",

@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     step: "STEP 03",
-    title: "Configure Baseline Policy & RED ALERT Rules",
+    title: "Configure Baseline Policy & Trackora Alert Rules",
     detail:
       "Set website allowlists/blocklists, backup retention, and authentication alert thresholds.",
     href: "/dashboard/policies",
